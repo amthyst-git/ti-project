@@ -9,3 +9,4 @@ test.*
 divider
 anaconda_projects
 .ipynb_checkpoints
+Notebooks/__pycache__
