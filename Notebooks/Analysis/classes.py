@@ -72,7 +72,6 @@ def ajuste_laplace(e):
         "perda_bits": cross - H_bits(np.unique(e, return_counts=True)[1]),
     }
 
-
 def recomendar(r):
     if r["ganho"] < LIMIAR_GANHO:
         return "sem predição útil: codificar X com contexto"
