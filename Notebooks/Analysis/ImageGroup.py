@@ -148,3 +148,11 @@ class ImageGroup:
                 "ganho_medio": g.mean(), "ic_ganho": np.percentile(boot, [2.5, 97.5]),
                 "p_ganho": p_g, "p_ganho_holm": p_holm[0],
                 "p_ls": p_l, "p_ls_holm": p_holm[1]}
+
+    def estudoFonte(self):
+        """Quantidades da fonte, sem preditores: H(X), H(X1,X2), H(X2|X1), I(X1;X2)."""
+        H1 = self.entropias()
+        H2 = self.entropiaBlocos(2)
+        Hcond = H2 - H1
+        Imut = H1 - Hcond
+        return {"H1": H1, "H2": H2, "Hcond": Hcond, "Imut": Imut}
